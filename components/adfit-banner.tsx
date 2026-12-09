@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef } from "react"
 
-// 랜딩 페이지의 Kakao AdFit 광고: 문의 폼 아래 300x250 4개(2x2).
+// 랜딩·로그인 페이지의 Kakao AdFit 광고: 문의 폼 아래 300x250 4개를 가로 한 줄로 (좁으면 2개씩, 휴대폰은 세로로).
 // 애드핏은 한 페이지에 광고단위를 4개까지만 내보내서(넘치면 "페이지 당 4개만 가능" 경고와 함께 무시),
 // 예전에 있던 양옆 160x600 광고 2개는 뺐다. 광고단위는 AdFit 대시보드의 매체 "markmind"에 등록되어 있다.
 const BOTTOM_UNITS = [
@@ -40,8 +40,8 @@ export const AdFitAds = memo(function AdFitAds() {
 
   return (
     <div ref={ref} className="px-6 pb-16">
-      {/* 본문 폭(768px) 안에서 2x2로 둔다. */}
-      <div className="max-w-[632px] mx-auto flex flex-wrap justify-center gap-8">
+      {/* 넓은 화면에선 한 줄에 4개(300x4 + 간격 20x3 = 1260px), 그보다 좁으면 3+1로 어긋나지 않게 2개씩, 휴대폰에선 세로로 쌓인다. */}
+      <div className="max-w-[620px] min-[1308px]:max-w-[1260px] mx-auto flex flex-wrap justify-center items-start gap-5">
         {BOTTOM_UNITS.map((unit) => (
           <AdFitIns key={unit} unit={unit} width={300} height={250} />
         ))}
@@ -66,7 +66,7 @@ export const AdFitBottomRow = memo(function AdFitBottomRow() {
 
   return (
     <div ref={ref} aria-label="광고" className="px-4 sm:px-6 pb-12">
-      <div className="max-w-[1260px] mx-auto flex flex-wrap justify-center items-start gap-5">
+      <div className="max-w-[620px] min-[1308px]:max-w-[1260px] mx-auto flex flex-wrap justify-center items-start gap-5">
         {BOTTOM_UNITS.map((unit) => (
           <AdFitIns key={unit} unit={unit} width={300} height={250} />
         ))}
