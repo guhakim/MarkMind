@@ -70,10 +70,9 @@ MarkMind는 URL 하나만 넣으면 페이지 내용을 읽어 자동으로 분�
 ### 전체 재분석
 - 기존 북마크를 한 번에 `/api/analyze`로 다시 돌려 카테고리·태그 최신화
 
-### 로그인 유지 / 선택형 자동 로그아웃
-- 기본은 로그인 유지 (브라우저를 닫았다 열어도 로그인 상태)
-- 프로필 메뉴의 **3분 자동 로그아웃**을 켜면: 3분 비활동 시 자동 로그아웃(30초 전 경고 토스트) + 탭을 닫으면 로그아웃
-- 설정은 기기(브라우저)별로 저장
+### 로그인 세션 만료
+- 로그인 후 1분이 지나면 활동 여부와 관계없이 자동 로그아웃되며 다시 로그인해야 함
+- 새로고침하거나 탭을 다시 열어도 시간은 연장되지 않음
 
 ---
 
@@ -122,7 +121,7 @@ markmind/
 │   ├── contact-dialog.tsx          # 문의 폼을 감싸는 다이얼로그
 │   ├── language-toggle.tsx         # 한국어 / English 전환 버튼
 │   ├── theme-provider.tsx          # next-themes 래퍼
-│   ├── firebase-auth-provider.tsx  # Firebase 인증 Context + 선택형 비활동 자동 로그아웃
+│   ├── firebase-auth-provider.tsx  # Firebase 인증 Context + 로그인 1분 후 세션 만료
 │   └── ui/                         # shadcn/ui 컴포넌트 모음
 ├── lib/
 │   ├── types.ts                    # Bookmark 타입 정의
@@ -296,7 +295,7 @@ users/
   정적 프리렌더(○)에서 요청별 동적 렌더(ƒ)로 바뀌었습니다. CDN 캐싱·ISR·PPR은 쓸 수 없습니다.
 - **URL 검증**: `http/https` 프로토콜만 허용, XSS 방지
 - **Cron 보호**: `CRON_SECRET` Bearer 토큰 인증
-- **자동 로그아웃(선택)**: 켜면 3분 비활동 시 자동 세션 종료
+- **세션 만료**: 로그인 1분 후 클라이언트에서 자동 로그아웃
 
 ---
 

@@ -7,10 +7,8 @@ import { useFirebaseAuth } from "@/components/firebase-auth-provider"
 import { ContactDialog } from "@/components/contact-dialog"
 import { QuickSaveDialog } from "@/components/quick-save-dialog"
 import { LogOut, User, MessageSquare, Zap } from "lucide-react"
-import { toast } from "sonner"
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -22,7 +20,7 @@ import { useLanguage } from "@/lib/i18n"
 
 export function UserMenu() {
   const { t } = useLanguage()
-  const { user, loading, autoLogout, setAutoLogout } = useFirebaseAuth()
+  const { user, loading } = useFirebaseAuth()
   const [contactOpen, setContactOpen] = useState(false)
   const [quickSaveOpen, setQuickSaveOpen] = useState(false)
 
@@ -74,17 +72,6 @@ export function UserMenu() {
             <MessageSquare className="w-4 h-4 mr-2" />
             {t("common.inquiry")}
           </DropdownMenuItem>
-          <DropdownMenuCheckboxItem
-            className="cursor-pointer"
-            checked={autoLogout}
-            onCheckedChange={(on) => {
-              setAutoLogout(on)
-                .then(() => toast.success(t(on ? "toast.autoLogoutOn" : "toast.autoLogoutOff")))
-                .catch(() => toast.error(t("toast.settingFailed")))
-            }}
-          >
-            {t("menu.autoLogout")}
-          </DropdownMenuCheckboxItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             className="text-destructive focus:text-destructive cursor-pointer"
