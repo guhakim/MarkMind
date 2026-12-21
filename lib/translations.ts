@@ -29,14 +29,8 @@ export const dictionaries = {
     "error.generic": "로그인 중 오류가 발생했습니다. 다시 시도해주세요.",
     "error.genericRetryLater": "로그인 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
 
-    // 보안 자동 로그아웃 (비활동 감지)
-    "auth.inactivityWarning": "30초 후 보안을 위해 자동 로그아웃됩니다.",
-    "auth.inactivityStay": "로그인 유지",
-    "auth.inactivityLoggedOut": "3분간 활동이 없어 보안 로그아웃됐습니다.",
-    "menu.autoLogout": "3분 자동 로그아웃",
-    "toast.autoLogoutOn": "3분간 활동이 없거나 탭을 닫으면 자동으로 로그아웃됩니다.",
-    "toast.autoLogoutOff": "자동 로그아웃을 껐습니다. 로그인이 유지됩니다.",
-    "toast.settingFailed": "설정을 바꾸지 못했습니다. 다시 시도해주세요.",
+    // 로그인 세션 만료 (1분)
+    "auth.sessionExpired": "로그인 후 1분이 지나 로그아웃됐습니다. 다시 로그인해 주세요.",
 
     // 기능 소개
     "features.ai.title": "AI 자동 분석",
@@ -268,13 +262,7 @@ export const dictionaries = {
     "error.generic": "An error occurred while signing in. Please try again.",
     "error.genericRetryLater": "An error occurred while signing in. Please try again shortly.",
 
-    "auth.inactivityWarning": "You will be signed out automatically in 30 seconds for security.",
-    "auth.inactivityStay": "Stay signed in",
-    "auth.inactivityLoggedOut": "You were signed out for security after 3 minutes of inactivity.",
-    "menu.autoLogout": "Auto sign-out (3 min)",
-    "toast.autoLogoutOn": "You'll be signed out after 3 minutes of inactivity or when you close the tab.",
-    "toast.autoLogoutOff": "Auto sign-out is off. You'll stay signed in.",
-    "toast.settingFailed": "Couldn't change the setting. Please try again.",
+    "auth.sessionExpired": "Your 1-minute session has ended. Please sign in again.",
 
     "features.ai.title": "AI Auto-Analysis",
     "features.ai.desc": "When you save a bookmark, AI analyzes the content and automatically assigns a category",
@@ -493,13 +481,7 @@ export const dictionaries = {
     "error.generic": "ログイン中にエラーが発生しました。もう一度お試しください。",
     "error.genericRetryLater": "ログイン中にエラーが発生しました。しばらくしてから、もう一度お試しください。",
 
-    "auth.inactivityWarning": "セキュリティのため、30秒後に自動的にログアウトします。",
-    "auth.inactivityStay": "ログインを継続",
-    "auth.inactivityLoggedOut": "3分間操作がなかったため、セキュリティ上ログアウトしました。",
-    "menu.autoLogout": "3分で自動ログアウト",
-    "toast.autoLogoutOn": "3分間操作がないか、タブを閉じると自動的にログアウトします。",
-    "toast.autoLogoutOff": "自動ログアウトをオフにしました。ログインが維持されます。",
-    "toast.settingFailed": "設定を変更できませんでした。もう一度お試しください。",
+    "auth.sessionExpired": "ログインから1分が経過したためログアウトしました。もう一度ログインしてください。",
 
     "features.ai.title": "AI自動分析",
     "features.ai.desc": "ブックマークを保存すると、AIが内容を分析してカテゴリーを自動で分類します",
