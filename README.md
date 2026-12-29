@@ -89,7 +89,7 @@ MarkMind는 URL 하나만 넣으면 페이지 내용을 읽어 자동으로 분�
 | 서버 기능 | Next.js API Routes (Edge/Node.js) |
 | 푸시 알림 | Web Push API + VAPID + `web-push` 라이브러리 |
 | URL 분석/분류 | HTML 크롤링 + 규칙 기반 분류 (도메인 매핑 + 키워드 정규식) + 선택형 Claude 요약·분류 |
-| 배포 | [Vercel](https://vercel.com) |
+| 배포 | [Vercel](https://vercel.com) — GitHub `main`에 올리면 자동 배포 |
 | 스케줄러 | Vercel Cron (`0 0 * * *` — 매일 자정) |
 | 린트 | ESLint 9 flat config + `eslint-config-next` (`npm run lint`) |
 
