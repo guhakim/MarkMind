@@ -42,6 +42,38 @@ function parseMetaTags(html: string): Record<string, string>[] {
   return tags
 }
 
+// 제목에서 사이트 이름을 나누는 구분자. 앞뒤에 공백이 있을 때만 나눈다 —
+// 그래야 "COVID-19", "e-commerce", "2026-27" 같은 낱말 속 하이픈에서 제목이 잘리지 않는다.
+const TITLE_SEPARATOR = /\s+(?:[-–—|·:»«]|::)\s+/
+const titleKey = (s: string) => s.replace(/\s+/g, "").toLowerCase()
+
+/**
+ * 북마크 제목으로 쓸 글자를 정한다. 페이지 자신의 제목을 쓰고, 앞이나 뒤에 붙은 사이트 이름만 떼어 낸다.
+ * 예: "제주 동백꽃 명소 : 네이버 블로그" (사이트 이름 "네이버 블로그") → "제주 동백꽃 명소"
+ * 사이트 이름과 같다고 확인된 조각만 떼므로, 모르는 조각은 그대로 남는다.
+ */
+export function cleanPageTitle(title: string, siteNames: string[]): string {
+  const names = new Set(siteNames.map(titleKey).filter(Boolean))
+  let result = title.trim()
+  for (;;) {
+    const parts = result.split(TITLE_SEPARATOR)
+    if (parts.length < 2) return result
+    if (names.has(titleKey(parts[parts.length - 1]))) {
+      const last = parts[parts.length - 1]
+      result = result.slice(0, result.lastIndexOf(last)).replace(/\s+(?:[-–—|·:»«]|::)\s+$/, "").trim()
+    } else if (names.has(titleKey(parts[0]))) {
+      result = result.slice(result.indexOf(parts[0]) + parts[0].length).replace(/^\s+(?:[-–—|·:»«]|::)\s+/, "").trim()
+    } else {
+      return result
+    }
+  }
+}
+
+/** 2026-12-29 이전 규칙이 만들던 제목. 사이트 이름만 남거나 하이픈에서 잘린 옛 제목을 알아보는 데만 쓴다. */
+export function legacyPageTitle(title: string, siteName: string, fallback: string): string {
+  return siteName || title.replace(/\s*[-|·]\s*.+$/, "").trim() || fallback
+}
+
 export function extractFromHtml(html: string) {
   const metas = parseMetaTags(html)
   const meta = (key: string, minLength: number) => {

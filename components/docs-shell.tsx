@@ -13,24 +13,6 @@ export const DOC_NAV = [
 
 export type DocNavKey = (typeof DOC_NAV)[number]["key"]
 
-// 첫 화면(랜딩) 헤더·푸터에 넣는 사용 가이드 / 블로그 / 자주 묻는 질문 링크
-export function DocsNav({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" }) {
-  const text = size === "sm" ? "text-xs" : "text-sm"
-  return (
-    <nav aria-label="안내 메뉴" className={`items-center gap-1 ${className}`}>
-      {DOC_NAV.map((item) => (
-        <Link
-          key={item.key}
-          href={item.href}
-          className={`whitespace-nowrap px-2.5 py-1.5 rounded-full ${text} text-muted-foreground hover:text-foreground transition-colors`}
-        >
-          {item.label}
-        </Link>
-      ))}
-    </nav>
-  )
-}
-
 export function DocsShell({ current, children }: { current?: DocNavKey; children: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-background flex flex-col">
@@ -88,8 +70,10 @@ export function DocsFooter() {
             {item.label}
           </Link>
         ))}
+        <Link href="/terms" className="text-muted-foreground hover:text-foreground">이용약관</Link>
+        <Link href="/privacy" className="text-muted-foreground hover:text-foreground">개인정보처리방침</Link>
       </nav>
-      <p className="text-xs text-muted-foreground text-center">© 2025 MarkMind · AI 북마크 정리 서비스</p>
+      <p className="text-xs text-muted-foreground text-center">© {new Date().getFullYear()} MarkMind · AI 북마크 정리 서비스</p>
     </footer>
   )
 }

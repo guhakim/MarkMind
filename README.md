@@ -68,10 +68,10 @@ MarkMind는 URL 하나만 넣으면 페이지 내용을 읽어 자동으로 분�
 - 카테고리 사이드바(데스크탑) / 가로 스크롤 탭(모바일) 필터
 
 ### 전체 재분석
-- 기존 북마크를 한 번에 `/api/analyze`로 다시 돌려 카테고리·태그 최신화
+- 기존 북마크를 한 번에 `/api/analyze`로 다시 돌려 설명·카테고리·태그 최신화 (직접 고친 제목·직접 만든 카테고리는 유지)
 
 ### 로그인 세션 만료
-- 로그인 후 1분이 지나면 활동 여부와 관계없이 자동 로그아웃되며 다시 로그인해야 함
+- 로그인 후 7일이 지나면 활동 여부와 관계없이 자동 로그아웃되며 다시 로그인해야 함
 - 새로고침하거나 탭을 다시 열어도 시간은 연장되지 않음
 
 ---
@@ -121,7 +121,7 @@ markmind/
 │   ├── contact-dialog.tsx          # 문의 폼을 감싸는 다이얼로그
 │   ├── language-toggle.tsx         # 한국어 / English 전환 버튼
 │   ├── theme-provider.tsx          # next-themes 래퍼
-│   ├── firebase-auth-provider.tsx  # Firebase 인증 Context + 로그인 1분 후 세션 만료
+│   ├── firebase-auth-provider.tsx  # Firebase 인증 Context + 로그인 7일 후 세션 만료
 │   └── ui/                         # shadcn/ui 컴포넌트 모음
 ├── lib/
 │   ├── types.ts                    # Bookmark 타입 정의
@@ -295,7 +295,7 @@ users/
   정적 프리렌더(○)에서 요청별 동적 렌더(ƒ)로 바뀌었습니다. CDN 캐싱·ISR·PPR은 쓸 수 없습니다.
 - **URL 검증**: `http/https` 프로토콜만 허용, XSS 방지
 - **Cron 보호**: `CRON_SECRET` Bearer 토큰 인증
-- **세션 만료**: 로그인 1분 후 클라이언트에서 자동 로그아웃
+- **세션 만료**: 로그인 7일 후 클라이언트에서 자동 로그아웃
 
 ---
 

@@ -29,8 +29,8 @@ export const dictionaries = {
     "error.generic": "로그인 중 오류가 발생했습니다. 다시 시도해주세요.",
     "error.genericRetryLater": "로그인 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
 
-    // 로그인 세션 만료 (1분)
-    "auth.sessionExpired": "로그인 후 1분이 지나 로그아웃됐습니다. 다시 로그인해 주세요.",
+    // 로그인 세션 만료 (7일)
+    "auth.sessionExpired": "로그인한 지 7일이 지나 로그아웃됐습니다. 다시 로그인해 주세요.",
 
     // 기능 소개
     "features.ai.title": "AI 자동 분석",
@@ -47,9 +47,19 @@ export const dictionaries = {
 
     "cta.title": "지금 바로 시작하세요",
     "cta.desc": "Google 계정 하나로 모든 기능을 무료로 이용할 수 있습니다",
-    "cta.terms": "로그인하면 이용약관 및 개인정보처리방침에 동의하는 것으로 간주됩니다",
+    "cta.termsPre": "로그인하면 ",
+    "cta.termsMid": " 및 ",
+    "cta.termsPost": "에 동의하는 것으로 간주됩니다",
 
-    "footer.copyright": "© 2025 MarkMind · AI 북마크 정리 서비스",
+    // 안내 메뉴
+    "nav.label": "안내 메뉴",
+    "nav.guide": "사용 가이드",
+    "nav.blog": "블로그",
+    "nav.faq": "자주 묻는 질문",
+    "nav.terms": "이용약관",
+    "nav.privacy": "개인정보처리방침",
+
+    "footer.copyright": "© {year} MarkMind · AI 북마크 정리 서비스",
 
     // 문의하기
     "contact.title": "문의하기",
@@ -262,7 +272,7 @@ export const dictionaries = {
     "error.generic": "An error occurred while signing in. Please try again.",
     "error.genericRetryLater": "An error occurred while signing in. Please try again shortly.",
 
-    "auth.sessionExpired": "Your 1-minute session has ended. Please sign in again.",
+    "auth.sessionExpired": "It has been 7 days since you signed in. Please sign in again.",
 
     "features.ai.title": "AI Auto-Analysis",
     "features.ai.desc": "When you save a bookmark, AI analyzes the content and automatically assigns a category",
@@ -278,9 +288,18 @@ export const dictionaries = {
 
     "cta.title": "Get started right now",
     "cta.desc": "Use every feature for free with just one Google account",
-    "cta.terms": "By signing in, you agree to our Terms of Service and Privacy Policy",
+    "cta.termsPre": "By signing in, you agree to our ",
+    "cta.termsMid": " and ",
+    "cta.termsPost": "",
 
-    "footer.copyright": "© 2025 MarkMind · AI Bookmark Organizer",
+    "nav.label": "Help menu",
+    "nav.guide": "User guide",
+    "nav.blog": "Blog",
+    "nav.faq": "FAQ",
+    "nav.terms": "Terms of Service",
+    "nav.privacy": "Privacy Policy",
+
+    "footer.copyright": "© {year} MarkMind · AI Bookmark Organizer",
 
     "contact.title": "Contact Us",
     "contact.subtitle": "If you have any questions, feel free to reach out anytime",
@@ -481,7 +500,7 @@ export const dictionaries = {
     "error.generic": "ログイン中にエラーが発生しました。もう一度お試しください。",
     "error.genericRetryLater": "ログイン中にエラーが発生しました。しばらくしてから、もう一度お試しください。",
 
-    "auth.sessionExpired": "ログインから1分が経過したためログアウトしました。もう一度ログインしてください。",
+    "auth.sessionExpired": "ログインから7日が経過したためログアウトしました。もう一度ログインしてください。",
 
     "features.ai.title": "AI自動分析",
     "features.ai.desc": "ブックマークを保存すると、AIが内容を分析してカテゴリーを自動で分類します",
@@ -497,9 +516,18 @@ export const dictionaries = {
 
     "cta.title": "今すぐはじめましょう",
     "cta.desc": "Googleアカウント1つで、すべての機能を無料でご利用いただけます",
-    "cta.terms": "ログインすると、利用規約およびプライバシーポリシーに同意したものとみなされます",
+    "cta.termsPre": "ログインすると、",
+    "cta.termsMid": "および",
+    "cta.termsPost": "に同意したものとみなされます",
 
-    "footer.copyright": "© 2025 MarkMind · AIブックマーク整理サービス",
+    "nav.label": "ご案内メニュー",
+    "nav.guide": "使い方ガイド",
+    "nav.blog": "ブログ",
+    "nav.faq": "よくある質問",
+    "nav.terms": "利用規約",
+    "nav.privacy": "プライバシーポリシー",
+
+    "footer.copyright": "© {year} MarkMind · AIブックマーク整理サービス",
 
     "contact.title": "お問い合わせ",
     "contact.subtitle": "ご不明な点がございましたら、いつでもお問い合わせください",

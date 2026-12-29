@@ -2,6 +2,7 @@
 
 import { signInWithPopup, signInWithRedirect, getRedirectResult } from "firebase/auth"
 import { auth, googleProvider } from "@/lib/firebase"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useFirebaseAuth } from "@/components/firebase-auth-provider"
 import { Sparkles, BookmarkCheck, Brain, Zap, Shield, Mail } from "lucide-react"
@@ -11,7 +12,7 @@ import { LanguageToggle } from "@/components/language-toggle"
 import { ContactForm } from "@/components/contact-form"
 import { LandingAds } from "@/components/ad-unit"
 import { AdFitAds } from "@/components/adfit-banner"
-import { DocsNav } from "@/components/docs-shell"
+import { DocsNav } from "@/components/docs-nav"
 
 const GoogleIcon = () => (
   <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
@@ -59,9 +60,14 @@ function useGoogleSignIn() {
     try {
       await signInWithPopup(auth, googleProvider)
     } catch (e: unknown) {
-      console.error(e)
       const code = (e as { code?: string }).code
-      if (code === "auth/popup-blocked" || code === "auth/popup-cancelled-by-user") {
+      // 사용자가 로그인 창을 그냥 닫았거나 버튼을 두 번 누른 것 — 오류가 아니므로 조용히 되돌린다
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request" || code === "auth/user-cancelled") {
+        setLoading(false)
+        return
+      }
+      console.error(e)
+      if (code === "auth/popup-blocked") {
         // 모바일 등 팝업 차단 환경 → redirect 방식으로 전환
         try {
           await signInWithRedirect(auth, googleProvider)
@@ -88,6 +94,9 @@ function useGoogleSignIn() {
 export function LandingPage() {
   const { t } = useLanguage()
   const { signIn: handleGoogleLogin, loading, error } = useGoogleSignIn()
+  // 로그인해 둔 사람에게는 이 화면이 가려진 채 잠깐 그려지므로, 확인이 끝난 뒤에만 광고를 부른다
+  const { user, loading: authLoading } = useFirebaseAuth()
+  const showAds = !authLoading && !user
 
   const FEATURES = [
     { icon: Brain, title: t("features.ai.title"), desc: t("features.ai.desc") },
@@ -165,7 +174,7 @@ export function LandingPage() {
               <div className="w-3 h-3 rounded-full bg-green-400" />
             </div>
             <div className="flex-1 mx-3 h-6 rounded-md bg-background/80 flex items-center px-3">
-              <span className="text-xs text-muted-foreground">markmind.com</span>
+              <span className="text-xs text-muted-foreground">markmind-nu.vercel.app</span>
             </div>
           </div>
           <div className="p-4 grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -228,7 +237,13 @@ export function LandingPage() {
             <GoogleIcon />
             {loading ? t("common.loginLoading") : t("hero.googleCta")}
           </button>
-          <p className="text-[11px] text-muted-foreground mt-3">{t("cta.terms")}</p>
+          <p className="text-[11px] text-muted-foreground mt-3">
+            {t("cta.termsPre")}
+            <Link href="/terms" className="underline underline-offset-2 hover:text-foreground">{t("nav.terms")}</Link>
+            {t("cta.termsMid")}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">{t("nav.privacy")}</Link>
+            {t("cta.termsPost")}
+          </p>
         </div>
       </section>
 
@@ -244,12 +259,12 @@ export function LandingPage() {
         </div>
       </section>
 
-      <LandingAds />
-      <AdFitAds />
+      {showAds && <LandingAds />}
+      {showAds && <AdFitAds />}
 
       <footer className="border-t border-border px-6 py-6 text-center">
-        <DocsNav className="flex justify-center mb-3" size="sm" />
-        <p className="text-xs text-muted-foreground">{t("footer.copyright")}</p>
+        <DocsNav className="flex flex-wrap justify-center mb-3" size="sm" legal />
+        <p className="text-xs text-muted-foreground">{t("footer.copyright", { year: new Date().getFullYear() })}</p>
       </footer>
     </div>
   )

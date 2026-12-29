@@ -6,6 +6,7 @@ import { FirebaseAuthProvider } from '@/components/firebase-auth-provider'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LanguageProvider } from '@/lib/i18n'
 import { Toaster } from '@/components/ui/sonner'
+import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
@@ -20,7 +21,16 @@ export const viewport = {
 
 export const metadata: Metadata = {
   title: 'MarkMind - AI 북마크 정리',
-  description: 'AI가 자동으로 북마크를 분석하고 정리해주는 스마트 북마크 관리 서비스',
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    type: 'website',
+    siteName: 'MarkMind',
+    title: 'MarkMind - AI 북마크 정리',
+    description: SITE_DESCRIPTION,
+    locale: 'ko_KR',
+    images: [{ url: '/icon-512.png', width: 512, height: 512, alt: 'MarkMind' }],
+  },
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -50,8 +60,17 @@ export default async function RootLayout({
   const nonce = (await headers()).get("x-nonce") ?? undefined
 
   return (
-    <html lang="ko" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="ko" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable}`}>
       <head>
+        {/* 로그인 기록이 있으면 화면이 그려지기 전에 표시해 둔다 (app/page.tsx의 소개 화면 가리기용).
+            키 이름은 lib/session-expiry.ts의 SESSION_KEY와 같아야 한다. */}
+        <script
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("markmind-session"))document.documentElement.setAttribute("data-session","")}catch(e){}`,
+          }}
+        />
         {/* 애드센스 사이트 소유권 확인은 서버가 보낸 HTML에서 이 태그를 찾으므로 next/script가 아니라 일반 script로 넣는다.
             호스트를 proxy.ts의 script-src에 허용해 두었으므로 nonce는 필요 없다. */}
         <script

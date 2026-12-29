@@ -39,15 +39,16 @@ function buildContentSecurityPolicy(nonce: string) {
     // https://apis.google.com은 Firebase Auth가 gapi 스크립트를 동적으로 넣기 때문에 남긴다.
     // https://t1.kakaocdn.net은 랜딩 페이지의 AdFit 광고 스크립트(components/adfit-banner.tsx).
     // 나머지 호스트는 Google 애드센스 스크립트(app/layout.tsx)와 그 스크립트가 불러오는 광고·트래픽 품질 스크립트.
-    `script-src 'self' 'nonce-${nonce}'${isProduction ? "" : " 'unsafe-eval'"} https://apis.google.com https://t1.kakaocdn.net https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://partner.googleadservices.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google`,
+    // fundingchoicesmessages.google.com은 애드센스의 광고 동의·차단 안내 메시지.
+    `script-src 'self' 'nonce-${nonce}'${isProduction ? "" : " 'unsafe-eval'"} https://apis.google.com https://t1.kakaocdn.net https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://partner.googleadservices.com https://www.googletagservices.com https://adservice.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google`,
     // style-src의 'unsafe-inline'은 의도적으로 남긴다. React가 style={{...}}를
     // inline style 속성으로 렌더하고 Radix UI / vaul / sonner도 위치 계산을 style 속성으로
     // 넣는데, style 속성은 style-src-attr가 지배하므로 nonce로는 허용할 수 없다.
     // nonce만 넣으면 레이아웃이 깨진다. 제거하려면 inline style을 전부 클래스로 옮겨야 한다.
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://vitals.vercel-insights.com https://api.web3forms.com https://serv.ds.kakao.com https://pagead2.googlesyndication.com https://*.adtrafficquality.google",
-    "frame-src https://markmind-18437.firebaseapp.com https://accounts.google.com https://t1.kakaocdn.net https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.adtrafficquality.google",
+    "connect-src 'self' https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://vitals.vercel-insights.com https://api.web3forms.com https://serv.ds.kakao.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google",
+    "frame-src https://markmind-18437.firebaseapp.com https://accounts.google.com https://t1.kakaocdn.net https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google",
     "font-src 'self' data: https://fonts.gstatic.com",
     "object-src 'none'",
     "base-uri 'self'",

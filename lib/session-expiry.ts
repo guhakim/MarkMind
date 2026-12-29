@@ -1,6 +1,6 @@
 // 로그인 후 SESSION_MS가 지나면 활동 여부와 관계없이 다시 로그인하게 한다.
 // 로그인 시각은 localStorage에 둔다 — 새로고침하거나 탭을 다시 열어도 시간이 연장되지 않는다.
-export const SESSION_MS = 60 * 1000
+export const SESSION_MS = 7 * 24 * 60 * 60 * 1000 // 7일
 
 const SESSION_KEY = "markmind-session"
 

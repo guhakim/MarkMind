@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { requireUid } from "@/lib/auth-server"
 import { assertPublicHttpUrl, fetchPublicUrl, UnsafeUrlError } from "@/lib/url-guard"
-import { buildTags, decodeHtml, extractFromHtml, extractMainText, guessCategory, resolveImageUrl, type Category } from "@/lib/page-classify"
+import { buildTags, cleanPageTitle, decodeHtml, extractFromHtml, extractMainText, guessCategory, legacyPageTitle, resolveImageUrl, type Category } from "@/lib/page-classify"
 import { aiConfigured, analyzeWithClaude } from "@/lib/ai-analyze"
 import { takeAiQuota } from "@/lib/ai-quota"
 
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
       const found = extractFromHtml(page.html)
       return NextResponse.json({
         ...domainMatch,
-        title: found.title || domainMatch.title,
+        title: cleanPageTitle(found.title, [found.siteName, domainMatch.title]) || domainMatch.title,
         description: found.description ? found.description.slice(0, 200) : domainMatch.description,
         image: resolveImageUrl(found.image, page.finalUrl),
       })
@@ -124,20 +124,26 @@ export async function POST(req: NextRequest) {
     // 제목 결정
     const baseName = baseDomain.split(".")[0]
     const fallback = baseName.charAt(0).toUpperCase() + baseName.slice(1)
-    const title = siteName || ogTitle.replace(/\s*[-|·]\s*.+$/, "").trim() || fallback
+    const siteLabel = siteName || fallback
+    // 사이트 첫 화면은 사이트 이름을, 글·상품 같은 안쪽 페이지는 그 페이지의 제목을 쓴다
+    const isHome = parsed.pathname === "/" && !parsed.search
+    const pageTitle = cleanPageTitle(ogTitle, [siteName])
+    const title = isHome ? siteName || pageTitle || fallback : pageTitle || h1 || siteLabel
+    // 예전 규칙이 잘못 만든 제목 — 전체 재분석이 이 값인 제목만 새 제목으로 바꾼다
+    const legacyTitle = legacyPageTitle(ogTitle, siteName, fallback)
 
     // 설명 결정: OG description이 실제 내용이면 그대로 사용
     let description = ogDesc
     if (!description && h1) {
-      description = `${title}은(는) ${h1}을 제공하는 서비스입니다.`
+      description = `${siteLabel}은(는) ${h1}을 제공하는 서비스입니다.`
     }
     if (!description) {
-      description = `${title} 공식 웹사이트입니다.`
+      description = `${siteLabel} 공식 웹사이트입니다.`
     }
     if (description.length > 200) description = description.slice(0, 197) + "..."
 
     // 카테고리 결정
-    const allText = [title, ogDesc, ogTitle, h1, keywords, hostname].join(" ")
+    const allText = [title, siteName, ogDesc, ogTitle, h1, keywords, hostname].join(" ")
     const category = guessCategory(allText)
 
     // 태그 생성
@@ -153,11 +159,11 @@ export async function POST(req: NextRequest) {
         text: extractMainText(page.html),
       })
       if (ai) {
-        return NextResponse.json({ title, description: ai.summary, category: ai.category, tags: ai.tags, image, ai: true })
+        return NextResponse.json({ title, legacyTitle, description: ai.summary, category: ai.category, tags: ai.tags, image, ai: true })
       }
     }
 
-    return NextResponse.json({ title, description, category, tags, image })
+    return NextResponse.json({ title, legacyTitle, description, category, tags, image })
   } catch (e) {
     console.error(e)
     return NextResponse.json({ error: "분석 중 오류가 발생했습니다." }, { status: 500 })
