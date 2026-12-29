@@ -13,15 +13,18 @@ function fakeStore() {
 
 beforeEach(() => clearSession(fakeStore()))
 
-test("세션은 1분이고, 다시 확인해도 연장되지 않는다", () => {
+const DAY = 24 * 60 * 60 * 1000
+
+test("세션은 7일이고, 다시 확인해도 연장되지 않는다", () => {
   const s = fakeStore()
-  assert.equal(getSessionRemaining("a", 1000, s), 60_000)
-  assert.equal(getSessionRemaining("a", 41_000, s), 20_000)
+  assert.equal(SESSION_MS, 7 * DAY)
+  assert.equal(getSessionRemaining("a", 1000, s), 7 * DAY)
+  assert.equal(getSessionRemaining("a", 1000 + 5 * DAY, s), 2 * DAY)
   assert.equal(getSessionRemaining("a", 1000 + SESSION_MS, s), 0)
-  assert.equal(getSessionRemaining("a", 9_999_999, s), 0)
+  assert.equal(getSessionRemaining("a", 1000 + 30 * DAY, s), 0)
 })
 
-test("로그아웃 후 다시 로그인하거나 계정이 바뀌면 새로 1분을 센다", () => {
+test("로그아웃 후 다시 로그인하거나 계정이 바뀌면 새로 7일을 센다", () => {
   const s = fakeStore()
   getSessionRemaining("a", 1000, s)
   assert.equal(getSessionRemaining("b", 50_000, s), SESSION_MS)

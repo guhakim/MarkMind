@@ -32,7 +32,7 @@ export const db = (() => {
   }
 })()
 
-// 새로고침·탭 이동에도 로그인은 유지하되, 로그인 후 1분이 지나면 만료된다 (lib/session-expiry.ts).
+// 새로고침·탭 이동에도 로그인은 유지하되, 로그인 후 7일이 지나면 만료된다 (lib/session-expiry.ts).
 if (typeof window !== "undefined") {
   setPersistence(auth, browserLocalPersistence).catch(() => {})
 }

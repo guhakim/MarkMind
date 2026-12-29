@@ -1,6 +1,6 @@
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
-import { buildTags, decodeEntities, decodeHtml, extractFromHtml, guessCategory, resolveImageUrl } from "../lib/page-classify.ts"
+import { buildTags, decodeEntities, decodeHtml, extractFromHtml, guessCategory, resolveImageUrl, cleanPageTitle, legacyPageTitle } from "../lib/page-classify.ts"
 
 describe("guessCategory — 다른 단어 속 짧은 키워드에 걸리지 않는다", () => {
   const cases: [string, string][] = [
@@ -151,5 +151,34 @@ describe("대표 이미지 (썸네일)", () => {
 
   it("너무 긴 주소는 버린다", () => {
     assert.equal(resolveImageUrl("https://example.com/" + "a".repeat(2000), "https://example.com/"), null)
+  })
+})
+
+describe("북마크 제목", () => {
+  it("글 제목을 쓰고 뒤에 붙은 사이트 이름만 뗀다", () => {
+    assert.equal(cleanPageTitle("제주 동백꽃 명소 5곳 : 네이버 블로그", ["네이버 블로그"]), "제주 동백꽃 명소 5곳")
+    assert.equal(cleanPageTitle("셀트리온, 임상1상 신청 | 연합뉴스", ["연합뉴스"]), "셀트리온, 임상1상 신청")
+    assert.equal(cleanPageTitle("GitHub - vercel/next.js: The React Framework", ["GitHub"]), "vercel/next.js: The React Framework")
+    assert.equal(cleanPageTitle("영상 제목 - YouTube", ["", "YouTube"]), "영상 제목")
+  })
+
+  it("낱말 속 하이픈에서 자르지 않는다", () => {
+    for (const s of ["COVID-19 예방 접종 안내", "2026-27 겨울 여행지 추천", "e-commerce 시작하는 법"]) {
+      assert.equal(cleanPageTitle(s, []), s)
+    }
+  })
+
+  it("사이트 이름인지 모르는 조각은 남긴다", () => {
+    assert.equal(cleanPageTitle("김밥 만들기 - 백종원 레시피", ["만개의레시피"]), "김밥 만들기 - 백종원 레시피")
+  })
+
+  it("제목이 사이트 이름뿐이면 그대로 둔다", () => {
+    assert.equal(cleanPageTitle("네이버 블로그", ["네이버 블로그"]), "네이버 블로그")
+    assert.equal(cleanPageTitle("", ["네이버"]), "")
+  })
+
+  it("예전 규칙이 만든 제목을 알아본다", () => {
+    assert.equal(legacyPageTitle("제주 명소 : 네이버 블로그", "네이버 블로그", "Naver"), "네이버 블로그")
+    assert.equal(legacyPageTitle("COVID-19 안내", "", "Kdca"), "COVID")
   })
 })

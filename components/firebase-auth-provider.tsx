@@ -28,7 +28,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
   const [loading, setLoading] = useState(true)
   const [pushSubscription, setPushSubscription] = useState<PushSubscriptionJSON | null>(null)
 
-  // 로그인 후 1분이 지나면 로그아웃한다. 백그라운드 탭·절전 중에는 타이머가 늦어지므로
+  // 로그인 후 7일이 지나면 로그아웃한다. 백그라운드 탭·절전 중에는 타이머가 늦어지므로
   // 화면으로 돌아올 때도 다시 확인한다.
   useEffect(() => {
     if (!user) return
@@ -71,6 +71,7 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
       clearTimeout(timeout)
       if (!u) {
         clearSession()
+        document.documentElement.removeAttribute("data-session")
       } else if (getSessionRemaining(u.uid) <= 0) {
         // 이미 만료된 채로 다시 열었다 — 북마크 화면을 잠깐이라도 보여 주지 않고 바로 로그아웃한다.
         signOut(auth).catch((err) => { console.error("[auth] 만료 로그아웃 실패:", err); setLoading(false) })

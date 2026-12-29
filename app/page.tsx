@@ -21,16 +21,22 @@ import { useLanguage, translateCategory } from "@/lib/i18n"
 export default function Home() {
   const { user, loading } = useFirebaseAuth()
 
-  if (loading) {
+  // 로그인 확인 중에도 소개 화면을 그린다 — 서버가 보내는 HTML에 내용이 들어 있어야 검색 로봇이 읽을 수 있다.
+  // 로그인해 둔 사람에게는 소개 화면이 번쩍이지 않게, app/layout.tsx의 스크립트와
+  // globals.css의 [data-auth-pending] 규칙이 가리고 대신 로딩 표시를 보여 준다.
+  if (loading || !user) {
     return (
-      <div className="flex h-dvh items-center justify-center bg-background">
-        <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-      </div>
+      <>
+        {loading && (
+          <div className="auth-spinner fixed inset-0 z-50 items-center justify-center bg-background">
+            <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+          </div>
+        )}
+        <div key="landing" data-auth-pending={loading || undefined}>
+          <LandingPage />
+        </div>
+      </>
     )
-  }
-
-  if (!user) {
-    return <LandingPage />
   }
 
   return <BookmarkApp uid={user.uid} />
@@ -213,10 +219,14 @@ function BookmarkApp({ uid }: { uid: string }) {
         })
         if (res.ok) {
           const data = await res.json()
+          // 직접 고친 제목은 지우지 않는다. 비어 있거나 예전 규칙이 잘못 만든 제목만 새 제목으로 바꾼다.
+          const replaceTitle = !bm.title.trim() || bm.title === data.legacyTitle
+          // 직접 만든 카테고리도 그대로 둔다
+          const customCategory = !!bm.category && !CATEGORIES.some(c => c.id === bm.category)
           await updateBookmark(uid, bm.id, {
-            title: data.title || bm.title,
+            title: (replaceTitle && data.title) || bm.title,
             description: data.description || bm.description,
-            category: data.category || bm.category,
+            category: (!customCategory && data.category) || bm.category,
             tags: data.tags?.length ? data.tags : bm.tags,
             image: data.image ?? bm.image ?? null,
           })

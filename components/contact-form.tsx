@@ -3,12 +3,12 @@
 import { useState } from "react"
 import { Mail } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
+import { CONTACT_EMAIL } from "@/lib/site"
 
 // web3forms access key는 설계상 공개되는 클라이언트 키다 (서버 측 비밀이 아님).
 // 환경 변수로 덮어쓸 수 있고, 미설정이거나 빈 값이면 기존 값으로 동작한다.
 const WEB3FORMS_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "485d4cfc-4305-43a5-8d82-098fd4edf867"
-const CONTACT_EMAIL = "felpen@naver.com"
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit"
 
 const INPUT_CLASS =
